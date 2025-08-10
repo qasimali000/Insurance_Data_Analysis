@@ -109,8 +109,6 @@ Contributions and improvements welcome! Feel free to open issues or PRs.
 
 ## License
 
-MIT License © \[Your Name]
+MIT License © \[qasimali000]
 
 ---
-
-If you want, I can help you create a `requirements.txt` and set up GitHub Actions for testing too. Just ask!
