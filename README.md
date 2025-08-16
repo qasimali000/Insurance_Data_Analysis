@@ -109,6 +109,6 @@ Contributions and improvements welcome! Feel free to open issues or PRs.
 
 ## License
 
-MIT License © \[qasimali000]
+MIT License © \qasimali000
 
 ---
