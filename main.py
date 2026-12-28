@@ -1,11 +1,11 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
 import json
 
 def get_llm(model_name="llama3"):
-    return Ollama(model=model_name)
+    return OllamaLLM(model=model_name, format="json")
 
 def query_llm_for_json(question, df_columns, model_name="llama3"):
     llm = get_llm(model_name)
@@ -84,20 +84,23 @@ st.title("Data Analysis Tool for Insurance Data using LLM")
 
 uploaded_file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx"])
 
+# Streamlit reruns the script on every click, so remember that the sample was chosen
 if st.button("Load sample dataset"):
+    st.session_state["use_sample"] = True
+
+df = None
+if uploaded_file is not None:
+    if uploaded_file.name.endswith(".csv"):
+        df = pd.read_csv(uploaded_file)
+    else:
+        df = pd.read_excel(uploaded_file)
+elif st.session_state.get("use_sample"):
     df = pd.read_csv("sample_insurance_claims.csv")
-else:
-    df = None
-    if uploaded_file is not None:
-        if uploaded_file.name.endswith(".csv"):
-            df = pd.read_csv(uploaded_file)
-        else:
-            df = pd.read_excel(uploaded_file)
 
 if df is not None:
     st.write("### Data Preview", df.head())
 
-    query = st.text_input("Ask a question about the data (e.g., 'Show average claim amount by region')")
+    query = st.text_input("Ask a question about the data (e.g., 'Show average claim amount by state')")
     model_choice = st.selectbox("Choose Ollama model", ["llama3", "mistral", "gemma"])
 
     if st.button("Run Query"):

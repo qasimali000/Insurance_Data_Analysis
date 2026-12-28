@@ -25,8 +25,8 @@ An interactive Python app that lets you analyze insurance datasets using natural
 1. Clone the repo:
 
 ```bash
-git clone https://github.com/yourusername/insurance-nl-tool.git
-cd insurance-nl-tool
+git clone https://github.com/qasimali000/Insurance_Data_Analysis.git
+cd Insurance_Data_Analysis
 ```
 
 2. Create and activate a Python virtual environment (recommended):
@@ -51,14 +51,14 @@ pip install -r requirements.txt
 Run the Streamlit app:
 
 ```bash
-streamlit run insurance_nl_tool_ollama.py
+streamlit run main.py
 ```
 
 * Upload your insurance CSV or Excel file or load the sample dataset.
 * Enter natural language questions, e.g.
-  *"Show average claim amount by region"*
-  *"Filter claims where smoking\_status is yes"*
-  *"Plot claim\_amount by region as a bar chart"*
+  *"Show average claim amount by state"*
+  *"Filter claims where policy\_type is Health"*
+  *"Plot claim\_amount by state as a bar chart"*
 * Select Ollama model (default: llama3) and submit.
 * See results instantly displayed.
 
@@ -76,7 +76,7 @@ Use your own dataset or the included sample:
 
 * Uses **pandas** for data manipulation and aggregation
 * Uses **plotly** for interactive plots inside Streamlit
-* Uses **langchain\_community.llms.Ollama** to query local LLMs for natural language understanding
+* Uses **langchain\_ollama** to query local LLMs for natural language understanding
 * LLM output is expected as JSON instructions for filtering, aggregating, or plotting
 * The app applies these instructions to the dataframe and shows results dynamically
 
@@ -84,11 +84,11 @@ Use your own dataset or the included sample:
 
 ## Requirements
 
-* Python 3.8+
+* Python 3.10+
 * Streamlit
 * pandas
 * plotly
-* langchain\_community
+* langchain-ollama
 * Ollama (local installation with downloaded models)
 
 ---
@@ -109,6 +109,6 @@ Contributions and improvements welcome! Feel free to open issues or PRs.
 
 ## License
 
-MIT License © \qasimali000
+[MIT](LICENSE)
 
 ---
